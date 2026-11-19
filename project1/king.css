@@ -6,9 +6,10 @@
 }
 body{
     background-color: #0F172A; 
-    overflow: hidden;
+    /* CHANGED: replaced overflow: hidden with min-height: 100vh so small screens can scroll instead of cutting off content */
+    min-height: 100vh;
     display: flex;
-     align-items: center;
+    align-items: center;
     justify-content: center;
 }
 .outcard{
@@ -17,59 +18,78 @@ body{
     align-items: center;
     justify-content: center;
     border: 4px solid rgb(102, 98, 98);
-    border-radius: 21
-    px;
+    /* CHANGED: removed space between 21 and px so border-radius works */
+    border-radius: 21px;
     margin-top: 30px;
     margin-bottom: 30px;
-    padding: 20px 20px;
+    /* CHANGED: used clamp() on padding so it shrinks smoothly on smaller screens */
+    padding: clamp(12px, 2vw, 20px);
     box-shadow: 0px 2px 32px rgb(243, 83, 25);
+    /* ADDED: max-width: 95% keeps the card from overflowing off the edges of narrow screens */
+    max-width: 95%;
 }
 .header{
     display: flex;
     flex-direction: row;
-    column-gap: 40px;
+    /* ADDED: flex-wrap lets header items drop to a new line instead of overflowing */
+    flex-wrap: wrap;
+    /* CHANGED: used clamp() on column-gap so spacing scales down on smaller screens */
+    column-gap: clamp(15px, 3vw, 40px);
+    row-gap: 15px;
     padding: 10px;
     align-items: center;
-   justify-content: space-between; 
+    /* CHANGED: center alignment looks cleaner when items wrap onto new lines */
+    justify-content: center; 
 }
 .name{
     padding: 10px;
-    font-size: 40px;
+    /* CHANGED: used clamp() so font scales from 26px on mobile up to 40px on desktop */
+    font-size: clamp(26px, 3vw, 40px);
     background: linear-gradient(90deg, #ff6b6b, #d40808);
-  background-clip: text;
-  color: transparent;
+    background-clip: text;
+    color: transparent;
 }
 .text_color{
     background: linear-gradient(90deg, #ff6b6b, #d40808);
-  background-clip: text;
-  color: transparent;
+    background-clip: text;
+    color: transparent;
 }
 .me{
-    font-size: 48px;
-    
+    /* CHANGED: used clamp() so heading scales from 28px on mobile up to 48px on desktop */
+    font-size: clamp(28px, 4vw, 48px);
 }
 .below{
-    font-size:38px;
+    /* CHANGED: used clamp() so subheading scales from 22px on mobile up to 38px on desktop */
+    font-size: clamp(22px, 3vw, 38px);
 }
 .see{
-    width:600px;
-    font-size: 30px;
+    /* CHANGED: used clamp() instead of fixed 600px so paragraph fits narrow screens without overflowing */
+    width: clamp(260px, 50vw, 600px);
+    /* CHANGED: used clamp() so paragraph text scales from 16px up to 30px */
+    font-size: clamp(16px, 2.2vw, 30px);
 }
 .nav {
     display: flex;
     flex-direction: row;
-    column-gap: 70px;
+    /* ADDED: flex-wrap allows navigation links to wrap onto a second line on small phones */
+    flex-wrap: wrap;
+    justify-content: center;
+    /* CHANGED: used clamp() on column-gap so spacing shrinks on narrow screens */
+    column-gap: clamp(15px, 5vw, 70px);
+    row-gap: 10px;
     padding: 10px;
-    font-size: 32px;
+    /* CHANGED: used clamp() so nav links scale from 18px up to 32px */
+    font-size: clamp(18px, 2.5vw, 32px);
 }
 .nav a{
     text-decoration: none;
     color: rgb(61, 184, 184);
 }
 .contactme{
-    padding: 10px;
-    font-size: 32px;
-    margin-right: 30px;
+    padding: 10px 20px;
+    /* CHANGED: used clamp() so button text scales from 18px up to 32px */
+    font-size: clamp(18px, 2.5vw, 32px);
+    /* REMOVED: margin-right: 30px so it stays centered when wrapped on mobile */
     text-align: center;
     border-radius: 50px;
     background: linear-gradient(
@@ -84,43 +104,46 @@ body{
 }
 table{
     text-align: right;
-
 }
 tr,td{
-    padding:20px
-
+    /* CHANGED: used clamp() on table cell padding so it doesn't waste space on mobile */
+    padding: clamp(8px, 1.5vw, 20px);
 }
 .inside{
     display: flex;
-    justify-content: space-between;
-    gap: 90px;
-    padding: 60px;
-    margin: 20px 20px;
-}
-.btn{
-    display: flex;
-    gap: 20px;
-    justify-content: right;  
+    /* ADDED: flex-wrap lets the text side and profile image stack vertically when screen gets narrow */
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    /* CHANGED: used clamp() on gap, padding, and margin so they shrink smoothly on smaller screens */
+    gap: clamp(25px, 6vw, 90px);
+    padding: clamp(15px, 4vw, 60px);
+    margin: clamp(10px, 2vw, 20px);
 }
 .photo img{
-    border: 1px solid  #F36F5B;
-    width:500px;
-    height:500px;
+    border: 1px solid #F36F5B;
+    /* CHANGED: used clamp() on both width and height so the circular image scales smoothly from 220px to 500px */
+    width: clamp(220px, 35vw, 500px);
+    height: clamp(220px, 35vw, 500px);
     border-radius: 50%;
     box-shadow: 0 0 25px #ff3b0f;
 }
-
+/* REMOVED: duplicate .btn block and merged into this single .btn block */
 .btn{
     display: flex;
+    /* ADDED: flex-wrap lets Read More and Resume buttons stack cleanly on tiny screens */
+    flex-wrap: wrap;
     justify-content: right;
-    align-items:center;
-    gap:80px;
+    align-items: center;
+    /* CHANGED: used clamp() on gap so buttons move closer together on smaller screens */
+    gap: clamp(15px, 5vw, 80px);
 }
 .btn .readmore,.resume{
     border: 1px solid black;
     border-radius: 30px;
-    padding:20px;
-    font-size: 30px;
+    /* CHANGED: used clamp() on padding and font-size so buttons shrink nicely on mobile */
+    padding: clamp(12px, 1.5vw, 20px);
+    font-size: clamp(18px, 2.2vw, 30px);
     background: linear-gradient(
     120deg,
     #F36F5B,
@@ -129,12 +152,16 @@ tr,td{
   color: white;
 }
 .info{
-    display:flex;
-    gap:40px;
-   justify-content: right;
+    display: flex;
+    /* ADDED: flex-wrap lets social icons wrap if needed */
+    flex-wrap: wrap;
+    /* CHANGED: used clamp() on gap so icon spacing scales down on mobile */
+    gap: clamp(15px, 3vw, 40px);
+    justify-content: right;
 }
 .smallicon img{
-    width: 50px;
-    height: 50px;
+    /* CHANGED: used clamp() so small icons scale smoothly from 35px to 50px */
+    width: clamp(35px, 4vw, 50px);
+    height: clamp(35px, 4vw, 50px);
     border-radius: 50px;
 }
